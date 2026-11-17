@@ -1,0 +1,12 @@
+*
+!.gitignore
+!README.md
+!LICENSE
+!VERSION
+!jogar.sh
+!PUBLIC_FILES.txt
+!source/
+!source/*.py
+!source/*.c
+!source/*.json
+source/__pycache__/

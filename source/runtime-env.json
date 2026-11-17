@@ -1,0 +1,20 @@
+{
+  "WAL_DINPUT_WHEEL": "SEGA IO Controller",
+  "WAL_DINPUT_WHEEL_Z_AXIS": "brake",
+  "WAL_DINPUT_WHEEL_RX_AXIS": "accel",
+  "WAL_DINPUT_WHEEL_BUTTONS": "start,up,down,b1,b2,none,left,right,b3,b4,b5,b6",
+  "WAL_WINDOW_POPUP": "1",
+  "WAL_WINDOW_SIZE": "screen",
+  "WAL_HIDE_CURSOR": "1",
+  "WAL_EUROPAR_SHELL_TCP": "18888",
+  "WAL_EUROPAR_INPWRAPPER": "1",
+  "WAL_EUROPAR_FFB_FORMAT": "daytona",
+  "WAL_EUROPAR_FFB": "0",
+  "WAL_EUROPAR_FREEPLAY": "1",
+  "WAL_PATCHES": "0x182500:B001C20800,0x2172f8:9090909090909090",
+  "WAL_PORT": "33708",
+  "WINEDLLOVERRIDES": "qcap=;d3dcompiler_46=n;winepulse.drv=d;dsound=b",
+  "DXVK_FRAME_RATE": "60",
+  "DXVK_LOG_LEVEL": "info",
+  "WINEALSA_CHANNELS": "2"
+}
