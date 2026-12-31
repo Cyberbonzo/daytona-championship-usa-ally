@@ -1,6 +1,6 @@
 # Daytona Championship USA — Ally companion
 
-Version **0.1.1**. Community compatibility code for a user-supplied copy of the arcade game on ROG Ally running Bazzite.
+Version **0.2.0**. Community compatibility code for a user-supplied copy of the arcade game on ROG Ally running Bazzite.
 
 This repository contains original companion source and documentation. Supply your own legally obtained game. Game data, executable files, third-party DLLs, artwork and saves are not distributed here. This project is not affiliated with the game's rights holders.
 
@@ -11,7 +11,7 @@ This repository contains original companion source and documentation. Supply you
 - Analog steering, progressive center response, RT throttle, LT brake.
 - Pause/resume with a controller menu and compensation for suspended game clocks.
 - A custom stereo output queue for the original six-channel audio renderer: 48 kHz, six blocks of 512 samples, original music and effects preserved. This fixed audible distortion/stuttering in the tested installation.
-- Numeric speed display in km/h and selection of the existing K/H label from the user's assets. Vehicle physics are unchanged.
+- Numeric speed display in km/h and selection of the existing K/H label from the user's assets. The unit conversion is independent of the drift option.
 - Rotating backups of native settings and score tables. No additional career or unlock system is implemented.
 
 ## Requirements
@@ -63,9 +63,23 @@ f5d6fa896a22ca05d31754b46afdfd5361ae5fe02c08803429f1f5d9e9010deb
 
 Steering uses an 8% dead zone, exponent 1.7 and a 40 ms filter. Full steering authority is retained at the stick's endpoints. See `source/steering.py`.
 
+## Optional Rolling Start drift
+
+To enable the brake-tap drift on the supported local game, run this once from the installation root on Linux with GCC after building the companion DLL.
+
+```sh
+gcc -O2 -Wall -shared -fPIC source/rolling.c -lm -o dependencias/rolling.so
+```
+
+The launcher starts the helper whenever this library exists. Create an empty file named `rolling-drift.off` next to `jogar.sh` to disable it on the next launch. Remove the marker to re-enable it. The helper requires access to the local game process under the same user. Check `logs/drift.log` for attachment and transitions. No system security changes are required on the tested Ally.
+
+In automatic transmission, enter above 144 km/h, tap LT past 18% and turn into the bend. You have 0.27 seconds after releasing LT to turn. Manual uses 9% and 0.42 seconds. The filtered steering input must exceed 36%. Hold RT and vary the left stick to adjust the slide. Unwind or countersteer to recover. Braking straight ahead stays available.
+
+The drift and rear traction equations are adapted from Rolling Start by Tak-John Cheung under the MIT license. See [license](source/Rolling-Start-LICENSE.txt). Two 1/120 s steps are evaluated per observed motion update. The bridge applies bounded changes to the local player's tyre angles and heading during the slide and recovery. Daytona retains its longitudinal physics, collision handling and track geometry. This does not replace the entire vehicle simulation. The bridge checks both executable and physics data revisions. Only offline single-player is supported.
+
 ## Validation and limits
 
-Tested on an actual Ally: boot, race, native 1080p presentation, metric speed display, controller bridge, pause/resume and the custom stereo queue. The user confirmed that the stereo replacement corrected the audible fault. Run the steering and runtime selection tests on Linux with the following command.
+Tested on an actual Ally: boot, race, native 1080p presentation, metric speed display, controller bridge, pause/resume and the custom stereo queue. The user confirmed that the stereo replacement corrected the audible fault. Run the drift, steering and runtime selection tests on Linux with the following command.
 
 ```sh
 python3 -m unittest discover -s source

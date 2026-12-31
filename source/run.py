@@ -31,10 +31,18 @@ env.update(STEAM_COMPAT_CLIENT_INSTALL_PATH=str(Path.home()/'.local/share/Steam'
 env.pop('LD_PRELOAD',None)
 with (r/'logs/controls.log').open('a') as log:
     helper=subprocess.Popen(['python3',str(r/'source/controls.py')],env=env,stdout=log,stderr=subprocess.STDOUT)
+    drift=None
     try:
+        if (r/'dependencias/rolling.so').is_file() and not (r/'rolling-drift.off').exists():
+            with (r/'logs/drift.log').open('w') as trace:
+                drift=subprocess.Popen(['python3',str(r/'source/drift.py')],env=env,stdout=trace,stderr=subprocess.STDOUT)
         with (r/'logs/session.log').open('a') as out:
             code=subprocess.call([str(runtime),'--verb=waitforexitandrun','--',str(runner),'waitforexitandrun',str(r/'dependencias/wal-loader.exe'),win(r/'dependencias/daytona_ally.dll'),win(game)],cwd=game.parent,env=env,stdout=out,stderr=subprocess.STDOUT)
     finally:
+        if drift is not None:
+            drift.terminate()
+            try:drift.wait(timeout=2)
+            except subprocess.TimeoutExpired:drift.kill();drift.wait()
         helper.terminate()
         try:helper.wait(timeout=8)
         except subprocess.TimeoutExpired:helper.kill();helper.wait()

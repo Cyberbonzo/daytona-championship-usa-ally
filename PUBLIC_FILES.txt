@@ -4,11 +4,13 @@ PUBLIC_FILES.txt
 README.md
 VERSION
 jogar.sh
+source/Rolling-Start-LICENSE.txt
 source/audio-symbols.json
 source/audio_output.c
 source/build.py
 source/controls.py
 source/daytona_ally.c
+source/drift.py
 source/metric.py
 source/pause-symbols.json
 source/pause.py
@@ -16,8 +18,11 @@ source/pause_menu.py
 source/prepare.py
 source/progress.py
 source/proton_runner.py
+source/rolling.c
+source/rolling_model.h
 source/run.py
 source/runtime-env.json
 source/steering.py
+source/test_drift.py
 source/test_proton_runner.py
 source/test_steering.py

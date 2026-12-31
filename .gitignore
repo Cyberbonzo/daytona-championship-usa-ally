@@ -10,3 +10,5 @@
 !source/*.c
 !source/*.json
 source/__pycache__/
+!source/rolling_model.h
+!source/Rolling-Start-LICENSE.txt
