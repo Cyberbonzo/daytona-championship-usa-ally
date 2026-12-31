@@ -7,6 +7,14 @@ for name in ['logs','compatdata','saves']:(r/name).mkdir(exist_ok=True)
 lock=(r/'logs/session.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 game=r/'game/Daytona/Daytona.exe'
 if hashlib.sha256(game.read_bytes()).hexdigest()!='f5d6fa896a22ca05d31754b46afdfd5361ae5fe02c08803429f1f5d9e9010deb':raise SystemExit('Unsupported game executable')
+from proton_runner import resolve
+with (r/'logs/session.log').open('a') as out:
+    try:
+        runtime, runner = resolve(Path.home()/'.local/share/Steam')
+    except FileNotFoundError as exc:
+        print(f'Launcher: {exc}', file=out)
+        raise SystemExit(str(exc))
+    print(f'Launcher: {runner} via {runtime}', file=out)
 backup()
 prepare_metric(r)
 settings={'GameData/config.ini':{'FullHD':{'ENABLE_FULLHD':'1','ENABLE_FULL_SCREEN':'1'},'Network':{'NETWORK_TYPE':'2','FORCE_NET_VALID':'0'},'OpenCV':{'ENABLE_CAPTURE':'0'}},'ShellData/ShellData.ini':{'Credit':{'Freeplay':'1'},'Network':{'CabinetID':'1','NumCabinets':'1'},'Audio':{'MusicVolume':'25','SFXVolume':'30','VoiceVolume':'30'}}}
@@ -21,9 +29,6 @@ env=os.environ.copy();env.update(json.loads((r/'source/runtime-env.json').read_t
 def win(p):return 'Z:'+str(p).replace('/','\\')
 env.update(STEAM_COMPAT_CLIENT_INSTALL_PATH=str(Path.home()/'.local/share/Steam'),STEAM_COMPAT_DATA_PATH=str(r/'compatdata'),WINEDEBUG='-all',WAL_LOG=win(r/'logs/payload.log'),ALLY_CABINET_DLL=win(r/'dependencias/wal_europar.dll'),DXVK_LOG_PATH=str(r/'logs'))
 env.pop('LD_PRELOAD',None)
-runner=Path.home()/'.local/share/Steam/compatibilitytools.d/GE-Proton11-12/proton'
-runtime=Path.home()/'.local/share/Steam/steamapps/common/SteamLinuxRuntime_4/_v2-entry-point'
-if not runtime.is_file():raise SystemExit('Steam Linux Runtime 4 is required')
 with (r/'logs/controls.log').open('a') as log:
     helper=subprocess.Popen(['python3',str(r/'source/controls.py')],env=env,stdout=log,stderr=subprocess.STDOUT)
     try:

@@ -15,7 +15,9 @@ source/pause.py
 source/pause_menu.py
 source/prepare.py
 source/progress.py
+source/proton_runner.py
 source/run.py
 source/runtime-env.json
 source/steering.py
+source/test_proton_runner.py
 source/test_steering.py

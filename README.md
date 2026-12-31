@@ -1,6 +1,6 @@
 # Daytona Championship USA — Ally companion
 
-Version **0.1.0**. Community compatibility code for a user-supplied copy of the arcade game on ROG Ally running Bazzite.
+Version **0.1.1**. Community compatibility code for a user-supplied copy of the arcade game on ROG Ally running Bazzite.
 
 This repository contains original companion source and documentation. Supply your own legally obtained game. Game data, executable files, third-party DLLs, artwork and saves are not distributed here. This project is not affiliated with the game's rights holders.
 
@@ -16,7 +16,7 @@ This repository contains original companion source and documentation. Supply you
 
 ## Requirements
 
-Tested with Bazzite, Python 3, SDL2, Pillow, GE-Proton11-12 and Steam Linux Runtime 4. The launcher expects these two Steam runtime directories to exist; it does not install system packages.
+Tested with Bazzite, Python 3, SDL2, Pillow, GE-Proton11-20 and Steam Linux Runtime 4. At each launch the script looks for the newest installed GE-Proton 11 build with executable Proton and Wine files. It then checks Proton 11.0 and Proton Experimental as fallbacks. The selected path or a missing-runtime error is recorded in `logs/session.log`. This only affects this game. No system packages are installed.
 
 For building the project's own DLL: a 32-bit MinGW-w64 compiler and Python `pefile`.
 
@@ -65,10 +65,10 @@ Steering uses an 8% dead zone, exponent 1.7 and a 40 ms filter. Full steering au
 
 ## Validation and limits
 
-Tested on an actual Ally: boot, race, native 1080p presentation, metric speed display, controller bridge, pause/resume and the custom stereo queue. The user confirmed that the stereo replacement corrected the audible fault. Four steering tests pass:
+Tested on an actual Ally: boot, race, native 1080p presentation, metric speed display, controller bridge, pause/resume and the custom stereo queue. The user confirmed that the stereo replacement corrected the audible fault. Run the steering and runtime selection tests on Linux with the following command.
 
 ```sh
-python3 source/test_steering.py
+python3 -m unittest discover -s source
 ```
 
 Native score/configuration backups run periodically and when the launcher exits, retaining ten snapshots in `saves/`. Keep the native game files in place between sessions. Automatic restoration after corruption and persistent career unlocks are not provided.
